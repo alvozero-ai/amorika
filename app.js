@@ -144,7 +144,7 @@ const harpa=[392,494,587,740,880,988,1175,1480];
 /* ---------- interface ---------- */
 const mostra=(s,v)=>document.querySelectorAll(s).forEach(e=>e.classList.toggle('some',!v));
 function ficha(){const it=atual();if(!it)return;const p=it.p,k=vis.indexOf(it);$('#cap').textContent=`Capítulo ${k+1} de ${n()}: ${p.capa}`;$('#nome').textContent=p.nome;$('#desc').textContent=p.d;
- $('#tams').innerHTML=p.tam.length?p.tam.map(t=>`<button data-t="${t}" aria-label="Tamanho ${t}" aria-pressed="${tamEsc[p.id]==t}">${t}</button>`).join(''):'<span>Pergunte seu tamanho no direct</span>';$('#vestir').textContent=querVestir?'Devolver':'Vestir';$('#ra').href='ra.html?p='+p.id;$('#provar').hidden=!PROVA.includes(p.id);$('#provar').href='provar.html?p='+p.id;
+ $('#tams').innerHTML=p.tam.length?p.tam.map(t=>`<button data-t="${t}" aria-label="Tamanho ${t}" aria-pressed="${tamEsc[p.id]==t}">${t}</button>`).join(''):'<span>Pergunte seu tamanho no direct</span>';$('#vestir').textContent=querVestir?'Devolver':'Vestir';$('#ra').href='ra.html?p='+p.id;$('#provar').hidden=!PROVA.includes(p.id);$('#provar').href='provar.html?v=2&p='+p.id;
  const tam=itens[p&&itens.findIndex(q=>q.p===p)];tam.pes.material.uniforms.mapa.value||=tx(`img/${p.id}-pessoa.webp`)}
 function vai(d){if(!querAbrir)return;querVestir=0;alvo=Math.round(alvo)+d;vel=d*.9;mostra('#dica',false);toca([harpa[((Math.round(alvo)%8)+8)%8]],0,'sine',.05);ficha()}
 function abre(){if(querAbrir)return;ac||=new(window.AudioContext||window.webkitAudioContext)();querAbrir=1;toca(harpa);mostra('#intro',false);setTimeout(()=>{mostra('header,#ficha,.seta,#dica,#som',true);ficha();setTimeout(()=>mostra('#dica',false),4500)},calmo?100:2100)}

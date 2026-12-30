@@ -2,14 +2,14 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob: mediastream:; connect-src 'self' blob: data:; worker-src 'self' blob:">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Provar em mim | Amorika</title><meta name="robots" content="noindex"><meta name="theme-color" content="#07140f">
-<link rel="stylesheet" href="estilo.css?v=10"><link rel="stylesheet" href="provar.css"></head><body>
+<link rel="stylesheet" href="estilo.css?v=10"><link rel="stylesheet" href="provar.css?v=2"></head><body>
 <video id="cam" playsinline muted></video><canvas id="roupa" aria-hidden="true"></canvas>
 <header class="t"><img src="img/logo.png" alt="Amorika"><a id="volta" href="index.html">Voltar</a></header>
-<section id="comeco"><h1><i>Espelho,</i> espelho meu</h1><p>Apoie o celular na altura do peito, use uma roupa justa e se afaste até aparecer dos ombros aos pés.</p><button class="ouro" id="ligar">Abrir a câmera</button><p class="m">A imagem fica só no seu celular. Nada é gravado nem enviado.</p></section>
+<section id="comeco"><h1><i>Espelho,</i> espelho meu</h1><p>Apoie o celular na altura do peito, com luz de frente. Use uma roupa justa e se afaste até aparecer dos ombros aos pés.</p><button class="ouro" id="ligar">Abrir a câmera</button><p class="m">A imagem fica só no seu celular. Nada é gravado nem enviado.</p></section>
 <p id="guia" role="status" hidden></p><div id="conta" aria-live="assertive"></div>
 <section id="painel" hidden><div id="pecas" role="group" aria-label="Escolha a peça"></div>
-<label>Largura <input id="larg" type="range" min="80" max="140" value="100"></label>
+<div class="ajuste"><label>Largura <input id="larg" type="range" min="80" max="140" value="100"></label><label>Altura <input id="alt" type="range" min="-20" max="20" value="0"></label></div>
 <div class="acoes"><button class="ouro" id="foto">Foto em 5 segundos</button><button class="linha" id="vira">Virar câmera</button></div>
 <p class="m">Efeito de espelho: mostra a cor e o modelo em você. Não indica se o tamanho serve.</p></section>
 <section id="pronta" hidden><img id="saida" alt="Sua foto no espelho da Amorika"><div class="acoes"><button class="ouro" id="salvar">Salvar ou enviar</button><button class="linha" id="outra">Tirar outra</button></div></section>
-<script type="module" src="provar.js"></script></body></html>
+<script type="module" src="provar.js?v=2"></script></body></html>

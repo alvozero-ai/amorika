@@ -11,7 +11,7 @@
 <script>const $=i=>document.getElementById(i),ua=navigator.userAgent,an=/Android/.test(ua),inn=/FBAN|FBAV|Instagram|WhatsApp/i.test(ua)||(an&&/; wv\)/.test(ua)),mv=$('mv');
 const P=[['rosa','Conjunto rosa'],['bordado','Vestido manteiga com renda'],['vermelho','Vestido longo vermelho'],['folhas','Macacão azul com folhas'],['branco','Vestido branco bordado'],['manteiga','Macacão amarelo-manteiga']];
 $('pecas').innerHTML=P.map((p,i)=>`<button data-i="${i}" aria-pressed="false" aria-label="${p[1]}"><img src="img/${p[0]}-roupa.webp?v=2" alt=""></button>`).join('');
-function escolhe(i){const p=P[i];[...$('pecas').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i));$('titulo').textContent=p[1];$('prova').hidden=false;$('prova').href='provar.html?p='+p[0];$('volta').href='index.html?peca='+p[0];mv.cameraTarget=((i-2.5)*.33)+'m 0.92m 0m';mv.cameraOrbit='38deg 86deg 3m'}
+function escolhe(i){const p=P[i];[...$('pecas').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i));$('titulo').textContent=p[1];$('prova').hidden=false;$('prova').href='provar.html?v=2&p='+p[0];$('volta').href='index.html?peca='+p[0];mv.cameraTarget=((i-2.5)*.33)+'m 0.92m 0m';mv.cameraOrbit='38deg 86deg 3m'}
 $('pecas').onclick=e=>{const b=e.target.closest('button');if(b)escolhe(+b.dataset.i)};
 const q=new URLSearchParams(location.search).get('p');if(q)$('volta').href='index.html?peca='+encodeURIComponent(q);
 if(an&&inn){const p=location.href.split('#')[0];$('chrome').href='intent://'+p.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(p)+';end;';$('chrome').hidden=false;$('ver').hidden=true}
