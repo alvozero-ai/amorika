@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Amorika | O guarda-roupa encantado, moda do 38 ao 52 em Pau Amarelo</title>
+<meta name="description" content="Escolha seu look direto no cabide. Moda feminina slim e plus size da Amorika, em Pau Amarelo, Paulista-PE.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#07140f">
+<link rel="stylesheet" href="estilo.css?v=8">
+</head>
+<body>
+<canvas id="cena" aria-hidden="true"></canvas>
+
+<header id="topo" class="some">
+  <img src="img/logo.png" alt="Amorika" width="124" height="40">
+  <div class="tam" role="group" aria-label="Filtrar por tamanho">
+    <button data-f="todas" aria-pressed="true">Todas</button>
+    <button data-f="slim" aria-pressed="false">38 ao 44</button>
+    <button data-f="plus" aria-pressed="false">46 ao 52</button>
+  </div>
+  <button id="abreSacola">Sacola <b id="qtd">0</b></button>
+</header>
+
+<main>
+  <section id="intro">
+    <h1><i>Era uma vez</i> um guarda-roupa <br>onde toda mulher cabia.</h1>
+    <button id="abrir" class="ouro">Abrir as portas</button>
+  </section>
+
+  <section id="ficha" class="some" aria-live="polite">
+    <p id="cap"></p>
+    <h2 id="nome"></h2>
+    <p id="desc"></p>
+    <div id="tams" role="group" aria-label="Escolha o tamanho"></div>
+    <div class="acoes">
+      <button id="vestir" class="ouro">Vestir</button>
+      <button id="guardar" class="linha">Pôr na sacola</button>
+    </div>
+    <a id="ra" hidden>Ver no meu quarto, em tamanho real</a>
+  </section>
+  <button id="ant" class="seta some" aria-label="Peça anterior"></button>
+  <button id="prox" class="seta some" aria-label="Próxima peça"></button>
+  <p id="dica" class="some">Arraste a arara</p>
+</main>
+
+<aside id="sacola" aria-label="Sua sacola" aria-hidden="true" inert>
+  <button id="fechaSacola">Fechar</button>
+  <h2>Sua sacola</h2>
+  <ul id="lista"></ul>
+  <p id="vazia">Ainda vazia. Escolha uma peça na arara e toque em “Pôr na sacola”.</p>
+  <button id="enviar" class="ouro" disabled>Copiar pedido e abrir o direct</button>
+  <p id="aviso" role="status">O pedido é copiado. No direct da Amorika, é só colar e enviar.</p>
+  <div class="loja">
+    <p><b>Visite a loja</b><br>Av. Dr. Cláudio José Gueiros Leite, 5513, Loja 04<br>Pau Amarelo, Paulista-PE, perto do Forte</p>
+    <p>Nota 5,0 no Google, com 57 avaliações</p>
+  </div>
+</aside>
+<button id="som" aria-pressed="true" class="some">Som ligado</button>
+<script type="module" src="app.js?v=8"></script>
+</body>
+</html>
