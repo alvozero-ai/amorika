@@ -88,3 +88,5 @@ h1{font-size:clamp(24px,2.3vw,34px);font-weight:300}
 #sacola{background:#f6efe2}#lista img{border-radius:0;background:#12241c}
 @media(max-width:760px){#ficha h2{font-size:21px}h1{font-size:25px}#tams button{width:50px}
  #dica{top:auto;bottom:234px}.seta{background:#07140f73}}
+.mais{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:10px}.mais a{color:#fff6d6;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:5px;text-decoration-thickness:1px}.mais a[hidden]{display:none}#ra{margin:0;padding:0}@media(max-width:760px){.mais{justify-content:center;margin-top:2px;font-size:15px}#dica{bottom:240px}}
+.mais #ra{display:inline-flex;margin:0;padding:0;font-size:inherit}#dica{text-shadow:0 1px 10px #000,0 0 3px #000}

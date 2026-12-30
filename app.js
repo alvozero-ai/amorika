@@ -11,7 +11,7 @@ const PECAS=[
  {id:'manteiga',capa:'Sol',nome:'Macacão amarelo-manteiga',d:'Decote em V com gola e pernas amplas.',tam:[48,50,52],c:322,y:276,l:210,h:1003,cor:'#5f4a22'},
  {id:'azul',capa:'Céu',nome:'Conjunto azul cropped e pantalona',d:'Detalhe delicado no busto e calça pantalona.',tam:[38,40,42,44],c:363,y:262,l:140,h:1232,cor:'#1d4259'},
  {id:'rosa',capa:'Pétala',nome:'Conjunto rosa',d:'Blusa de alças e short saia com amarração.',tam:[46,48,50,52],c:246,y:278,l:158,h:996,cor:'#6b3843'}];
-const W=720,H=1280,ALT=1.68;
+const W=720,H=1280,ALT=1.68,PROVA=['vermelho','bordado','folhas','branco','manteiga','rosa'];
 let R;
 try{R=new T.WebGLRenderer({canvas:$('#cena'),antialias:true,powerPreference:'high-performance'})}
 catch(e){document.body.insertAdjacentHTML('beforeend','<p style="position:fixed;top:40%;left:10%;right:10%;text-align:center">Seu navegador não conseguiu abrir o guarda-roupa em 3D. Veja as peças em @amorikass.</p>');throw e}
@@ -133,7 +133,9 @@ const nomes={};const mNome=new T.MeshBasicMaterial({color:'#fffbe8',transparent:
 const texNome=n=>nomes[n]||=(()=>{const c=document.createElement('canvas'),x=c.getContext('2d'),L=[...n.toUpperCase()];c.width=2048;c.height=560;const mede=f=>{x.font=`300 ${f}px Jost`;return L.reduce((a,q)=>a+x.measureText(q).width,0)+f*.12*(L.length-1)};const f=Math.min(400,400*1900/mede(400)),w=mede(f);x.textBaseline='middle';x.fillStyle='#f3e6cf';let p=1024-w/2;for(const q of L){x.fillText(q,p,300);p+=x.measureText(q).width+f*.12}const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.userData={w:w/2048};return t})();
 
 /* ---------- estado ---------- */
-let filtro='todas',vis=itens.slice(),pos=0,alvo=0,vel=0,foco=-1,aberto=0,querAbrir=0,vestir=0,querVestir=0,tempo=0,arrasta=null,retrato=false,tamEsc={},sacola=[],somOn=true,ac;
+function lerSacola(){try{return JSON.parse(sessionStorage.sacola||'[]').map(s=>({p:PECAS.find(p=>p.id===s.id),t:s.t})).filter(s=>s.p)}catch{return[]}}
+const inicio=Math.max(0,PECAS.findIndex(p=>p.id===new URLSearchParams(location.search).get('peca')));
+let filtro='todas',vis=itens.slice(),pos=inicio,alvo=inicio,vel=0,foco=-1,aberto=0,querAbrir=0,vestir=0,querVestir=0,tempo=0,arrasta=null,retrato=false,tamEsc={},sacola=lerSacola(),somOn=true,ac;
 const n=()=>vis.length, atual=()=>vis[((Math.round(alvo)%n())+n())%n()];
 function tamanho(){const w=innerWidth,h=innerHeight;R.setPixelRatio(Math.min(devicePixelRatio,innerWidth<760?2:1.5)*escala);R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();retrato=w/h<.8;const l=retrato?1.7:2.7;if(l!==LG)montaMovel(l);const px=h*R.getPixelRatio()/700;for(const p of[varal,vaga,magia])p.material.uniforms.px.value=px*.62}
 /* ---------- som ---------- */
@@ -142,7 +144,7 @@ const harpa=[392,494,587,740,880,988,1175,1480];
 /* ---------- interface ---------- */
 const mostra=(s,v)=>document.querySelectorAll(s).forEach(e=>e.classList.toggle('some',!v));
 function ficha(){const it=atual();if(!it)return;const p=it.p,k=vis.indexOf(it);$('#cap').textContent=`Capítulo ${k+1} de ${n()}: ${p.capa}`;$('#nome').textContent=p.nome;$('#desc').textContent=p.d;
- $('#tams').innerHTML=p.tam.length?p.tam.map(t=>`<button data-t="${t}" aria-label="Tamanho ${t}" aria-pressed="${tamEsc[p.id]==t}">${t}</button>`).join(''):'<span>Pergunte seu tamanho no direct</span>';$('#vestir').textContent=querVestir?'Devolver':'Vestir';$('#ra').hidden=!p.ra;if(p.ra)$('#ra').href='ra.html?p='+p.id;
+ $('#tams').innerHTML=p.tam.length?p.tam.map(t=>`<button data-t="${t}" aria-label="Tamanho ${t}" aria-pressed="${tamEsc[p.id]==t}">${t}</button>`).join(''):'<span>Pergunte seu tamanho no direct</span>';$('#vestir').textContent=querVestir?'Devolver':'Vestir';$('#ra').href='ra.html?p='+p.id;$('#provar').hidden=!PROVA.includes(p.id);$('#provar').href='provar.html?p='+p.id;
  const tam=itens[p&&itens.findIndex(q=>q.p===p)];tam.pes.material.uniforms.mapa.value||=tx(`img/${p.id}-pessoa.webp`)}
 function vai(d){if(!querAbrir)return;querVestir=0;alvo=Math.round(alvo)+d;vel=d*.9;mostra('#dica',false);toca([harpa[((Math.round(alvo)%8)+8)%8]],0,'sine',.05);ficha()}
 function abre(){if(querAbrir)return;ac||=new(window.AudioContext||window.webkitAudioContext)();querAbrir=1;toca(harpa);mostra('#intro',false);setTimeout(()=>{mostra('header,#ficha,.seta,#dica,#som',true);ficha();setTimeout(()=>mostra('#dica',false),4500)},calmo?100:2100)}
@@ -152,7 +154,7 @@ $('#tams').onclick=e=>{const t=e.target.dataset.t;if(!t)return;tamEsc[atual().p.
 document.querySelectorAll('.tam button').forEach(b=>b.onclick=()=>{filtro=b.dataset.f;document.querySelectorAll('.tam button').forEach(q=>q.setAttribute('aria-pressed',q===b));const f=q=>filtro==='todas'||(filtro==='plus'?q.p.tam.some(t=>t>=46):q.p.tam.some(t=>t<=44));vis=itens.filter(f);pos=alvo=0;querVestir=0;itens.forEach(q=>{if(!vis.includes(q))q.vis=0});ficha()});
 $('#guardar').onclick=()=>{const p=atual().p;if(p.tam.length&&!tamEsc[p.id]){const e=$('#tams');e.classList.remove('falta');void e.offsetWidth;e.classList.add('falta');$('#guardar').textContent='Escolha o tamanho';setTimeout(()=>$('#guardar').textContent='Pôr na sacola',1600);return}
  if(!sacola.some(s=>s.p===p&&s.t===tamEsc[p.id]))sacola.push({p,t:tamEsc[p.id]});toca([880,1175,1480],.06);pinta();$('#guardar').textContent='Está na sacola';setTimeout(()=>$('#guardar').textContent='Pôr na sacola',1600)};
-function pinta(){$('#qtd').textContent=sacola.length;$('#vazia').hidden=!!sacola.length;$('#enviar').disabled=!sacola.length;$('#lista').innerHTML=sacola.map((s,i)=>`<li><img src="img/${s.p.id}-roupa.webp" alt=""><span><b>${s.p.nome}</b><br>${s.t?'Tamanho '+s.t:'Tamanho a combinar'}</span><button data-i="${i}">Tirar</button></li>`).join('')}
+function pinta(){try{sessionStorage.sacola=JSON.stringify(sacola.map(s=>({id:s.p.id,t:s.t})))}catch{}$('#qtd').textContent=sacola.length;$('#vazia').hidden=!!sacola.length;$('#enviar').disabled=!sacola.length;$('#lista').innerHTML=sacola.map((s,i)=>`<li><img src="img/${s.p.id}-roupa.webp" alt=""><span><b>${s.p.nome}</b><br>${s.t?'Tamanho '+s.t:'Tamanho a combinar'}</span><button data-i="${i}">Tirar</button></li>`).join('')}
 $('#lista').onclick=e=>{if(e.target.dataset.i){sacola.splice(+e.target.dataset.i,1);pinta()}};
 const gaveta=v=>{const s=$('#sacola');s.classList.toggle('on',v);s.inert=!v;s.setAttribute('aria-hidden',!v);(v?$('#fechaSacola'):$('#abreSacola')).focus()};
 $('#abreSacola').onclick=()=>gaveta(true);$('#fechaSacola').onclick=()=>gaveta(false);
